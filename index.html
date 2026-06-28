@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"/>
+    <title>Blonde & Co. — Luxury Hair Atelier Demo</title>
+
+    <!-- Google Fonts: Playfair Display + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ── Reset & Base ── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #F7F3EF;
+            --secondary: #ECE5DD;
+            --text: #1F1F1F;
+            --gold: #C7A46C;
+            --btn-bg: #111111;
+            --btn-text: #FFFFFF;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 80px;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 10px;
+        }
+
+        /* ── Scroll Reveal ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── Gold Divider ── */
+        .gold-divider {
+            width: 50px;
+            height: 2px;
+            background: var(--gold);
+            border: none;
+            margin: 12px auto 20px;
+        }
+
+        /* ── Buttons ── */
+        .btn-primary {
+            display: inline-block;
+            padding: 14px 40px;
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            font-family: var(--font-sans);
+            font-weight: 500;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-primary:hover {
+            background: var(--text);
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 12px 32px;
+            background: transparent;
+            border: 1px solid var(--text);
+            color: var(--text);
+            font-family: var(--font-sans);
+            font-weight: 400;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.35s;
+        }
+        .btn-outline:hover {
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        .btn-gold {
+            display: inline-block;
+            padding: 14px 48px;
+            background: var(--gold);
+            color: var(--btn-text);
+            font-family: var(--font-sans);
+            font-weight: 500;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-gold:hover {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            transform: scale(1.02);
+        }
+
+        /* ── Sticky Booking Button ── */
+        .sticky-book {
+            position: fixed;
+            bottom: 90px;
+            right: 24px;
+            z-index: 998;
+            background: var(--gold);
+            color: var(--btn-text);
+            padding: 12px 28px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 30px rgba(199, 164, 108, 0.3);
+            transition: 0.3s;
+            display: none;
+        }
+        .sticky-book:hover {
+            transform: scale(1.05);
+            background: var(--btn-bg);
+            box-shadow: 0 6px 40px rgba(0, 0, 0, 0.2);
+        }
+        @media (min-width: 820px) {
+            .sticky-book {
+                display: block;
+            }
+        }
+
+        /* ── Header ── */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 18px 0;
+            background: transparent;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+
+        .header.scrolled {
+            background: rgba(247, 243, 239, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--text);
+        }
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            font-weight: 400;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text);
+            transition: color 0.25s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-cta {
+            background: var(--btn-bg);
+            color: var(--btn-text) !important;
+            padding: 8px 24px;
+            font-weight: 500;
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .nav-cta::after {
+            display: none !important;
+        }
+        .nav-cta:hover {
+            background: var(--gold);
+            color: var(--btn-text) !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 1.5px;
+            background: var(--text);
+            transition: 0.3s;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: var(--bg);
+            overflow: hidden;
+        }
+
+        .hero-image-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                url('https://images.unsplash.com/photo-1562322140-8baeececf3df?w=1600&q=80') center center / cover no-repeat;
+            z-index: 0;
+        }
+
+        .hero-image-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.1) 40%, rgba(0, 0, 0, 0.2) 100%);
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            padding: 140px 24px 80px;
+            text-align: left;
+        }
+
+        .hero-content {
+            max-width: 580px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+            margin-bottom: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 16px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 4.6rem;
+            font-weight: 600;
+            line-height: 1.05;
+            letter-spacing: 1px;
+            color: #fff;
+            margin-bottom: 12px;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+        }
+        .hero h1 .gold {
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.8;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-services {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 16px 0 32px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .hero-services span {
+            padding: 0 16px 0 0;
+            border-right: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .hero-services span:last-child {
+            border-right: none;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero .btn-primary {
+            background: var(--gold);
+            color: var(--btn-text);
+            box-shadow: 0 4px 30px rgba(199, 164, 108, 0.3);
+        }
+        .hero .btn-primary:hover {
+            background: var(--btn-bg);
+            box-shadow: 0 6px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero .btn-outline {
+            border-color: rgba(255, 255, 255, 0.3);
+            color: #fff;
+        }
+        .hero .btn-outline:hover {
+            background: #fff;
+            color: var(--text);
+            border-color: #fff;
+        }
+
+        /* ── Section shared ── */
+        .section {
+            padding: 90px 0;
+        }
+
+        .section.alt {
+            background: var(--secondary);
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            opacity: 0.8;
+            margin-bottom: 4px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            text-align: center;
+            color: var(--text);
+        }
+        .section-title .gold {
+            color: var(--gold);
+        }
+
+        .section-desc {
+            color: var(--text);
+            opacity: 0.6;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            text-align: center;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        /* ── Services ── */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 0 8px;
+            transition: 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+        }
+        .service-card .icon {
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+            display: block;
+        }
+        .service-card .gold-divider {
+            width: 30px;
+            height: 2px;
+            background: var(--gold);
+            border: none;
+            margin: 8px auto 12px;
+        }
+        .service-card h4 {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+        .service-card p {
+            font-size: 0.85rem;
+            color: var(--text);
+            opacity: 0.6;
+            line-height: 1.6;
+        }
+
+        /* ── Why Choose Us ── */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .why-card {
+            text-align: center;
+            padding: 24px 16px;
+            transition: 0.3s;
+        }
+        .why-card:hover {
+            transform: translateY(-4px);
+        }
+        .why-card .icon {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+            display: block;
+        }
+        .why-card h4 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .why-card p {
+            font-size: 0.85rem;
+            color: var(--text);
+            opacity: 0.6;
+            line-height: 1.6;
+        }
+
+        /* ── Google Rating Placeholder ── */
+        .google-rating {
+            background: var(--bg);
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(0,0,0,0.04);
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+        }
+        .google-rating .stars {
+            font-size: 2.2rem;
+            color: var(--gold);
+            letter-spacing: 4px;
+            opacity: 0.5;
+        }
+        .google-rating .demo-badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--text);
+            font-size: 0.65rem;
+            letter-spacing: 1px;
+            padding: 4px 16px;
+            border-radius: 30px;
+            margin-top: 8px;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        .google-rating .note {
+            font-size: 0.85rem;
+            color: var(--text);
+            opacity: 0.5;
+            margin-top: 6px;
+        }
+
+        /* ── Brands ── */
+        .brands-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px 48px;
+            max-width: 900px;
+            margin: 0 auto;
+            align-items: center;
+        }
+        .brands-grid .brand-item {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            color: var(--text);
+            opacity: 0.4;
+            transition: opacity 0.3s;
+            font-weight: 500;
+        }
+        .brands-grid .brand-item:hover {
+            opacity: 0.8;
+        }
+        .brands-grid .brand-item .logo-placeholder {
+            width: 80px;
+            height: 40px;
+            background: var(--secondary);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            color: var(--text);
+            opacity: 0.3;
+            margin: 0 auto;
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ── Before & After Slider ── */
+        .ba-slider-section {
+            background: var(--bg);
+        }
+
+        .ba-slider-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .ba-slider {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            overflow: hidden;
+            border-radius: 4px;
+            cursor: ew-resize;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .ba-slider img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .ba-slider .after-img {
+            clip-path: inset(0 50% 0 0);
+        }
+
+        .ba-slider .slider-handle {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 3px;
+            height: 100%;
+            background: var(--gold);
+            transform: translateX(-50%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .ba-slider .slider-handle::before {
+            content: '⟷';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--gold);
+            color: var(--btn-text);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 300;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .ba-slider .ba-label {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            padding: 4px 16px;
+            font-size: 0.6rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 500;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .ba-slider .ba-label.after {
+            left: auto;
+            right: 16px;
+            background: var(--gold);
+        }
+
+        /* ── Meet the Salon ── */
+        .salon-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .salon-item {
+            position: relative;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            border-radius: 4px;
+            background: var(--secondary);
+        }
+        .salon-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .salon-item:hover img {
+            transform: scale(1.03);
+        }
+        .salon-item .salon-label {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            color: #fff;
+            padding: 6px 16px;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 500;
+            border-radius: 4px;
+            border-left: 3px solid var(--gold);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* ── Stylists ── */
+        /* ── Stylists ── */
+.stylists-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px; /* Slightly more gap for breathing room */
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.stylist-card {
+    text-align: center;
+    background: #FFFFFF; /* White background for contrast */
+    padding: 35px 25px;
+    min-height: 320px;
+    border-radius: 8px; /* Smooth rounded corners */
+    border: 1px solid rgba(0,0,0,0.04);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    box-shadow: 0 15px 40px rgba(0,0,0,.08);
+}
+.stylist-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 60px rgba(0,0,0,.15);
+    border-color: var(--gold);
+}
+.stylist-card .avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 0 auto 16px;
+    border: 3px solid #d4b074; /* Goldish thin border */
+    background: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.stylist-card .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 1;
+    filter: none;
+    transition: transform 0.4s ease;
+}
+.stylist-card:hover .avatar img {
+    transform: scale(1.02);
+}
+.stylist-card .name {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: 8px;
+}
+.stylist-card .role {
+    font-size: 0.8rem;
+    color: var(--text);
+    opacity: 0.6;
+}
+        /* ── Testimonials ── */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--bg);
+            padding: 32px 24px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            transition: 0.3s;
+        }
+        .testimonial-card:hover {
+            border-color: var(--gold);
+        }
+        .testimonial-card .stars {
+            color: var(--gold);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+        .testimonial-card .review {
+            font-size: 0.95rem;
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+        .testimonial-card .client {
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: var(--text);
+            opacity: 0.6;
+        }
+        .testimonial-card .google-badge {
+            display: inline-block;
+            font-size: 0.6rem;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 2px 10px;
+            border-radius: 20px;
+            margin-top: 8px;
+        }
+
+        /* ── Pricing ── */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .pricing-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .pricing-item .service {
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+        .pricing-item .price {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--gold);
+        }
+
+        /* ── FAQ ── */
+        .faq-list {
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .faq-item {
+            background: var(--bg);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            transition: border-color 0.3s;
+        }
+        .faq-item:hover {
+            border-color: var(--gold);
+        }
+        .faq-item .faq-q {
+            padding: 16px 20px;
+            font-weight: 500;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+            user-select: none;
+            font-size: 0.95rem;
+        }
+        .faq-item .faq-q:hover {
+            color: var(--gold);
+        }
+        .faq-item .faq-q .arrow {
+            transition: transform 0.3s;
+            font-size: 0.7rem;
+            color: var(--gold);
+        }
+        .faq-item .faq-q.active .arrow {
+            transform: rotate(180deg);
+        }
+        .faq-item .faq-a {
+            padding: 0 20px 18px;
+            color: var(--text);
+            opacity: 0.7;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            display: none;
+        }
+        .faq-item .faq-a.open {
+            display: block;
+        }
+
+        /* ── INSTAGRAM-STYLE PORTFOLIO GALLERY ── */
+        .insta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .insta-grid .insta-item {
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            position: relative;
+            background: var(--secondary);
+            cursor: pointer;
+        }
+
+        .insta-grid .insta-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .insta-grid .insta-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .insta-grid .insta-item .insta-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+        }
+
+        .insta-grid .insta-item:hover .insta-overlay {
+            opacity: 1;
+        }
+
+        .insta-grid .insta-item .insta-overlay .icon {
+            color: #fff;
+            font-size: 2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .insta-grid .insta-item:hover .insta-overlay .icon {
+            transform: scale(1.1);
+        }
+
+        /* ── CTA for Salon Owners ── */
+        .owner-cta {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            text-align: center;
+            padding: 80px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .owner-cta h2 {
+            font-family: var(--font-serif);
+            font-size: 2.8rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .owner-cta .gold {
+            color: var(--gold);
+        }
+        .owner-cta p {
+            opacity: 0.7;
+            max-width: 560px;
+            margin: 0 auto 32px;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+        .owner-cta .btn-gold:hover {
+            background: var(--gold);
+            color: var(--btn-text);
+            box-shadow: 0 6px 30px rgba(199, 164, 108, 0.3);
+        }
+
+        /* ── Contact ── */
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+            margin-top: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact-info .address {
+            font-size: 0.95rem;
+            color: var(--text);
+            opacity: 0.7;
+            line-height: 1.8;
+        }
+        .contact-info .address strong {
+            color: var(--text);
+            font-weight: 500;
+            opacity: 1;
+        }
+
+        .contact-info .hours {
+            font-size: 0.85rem;
+            color: var(--text);
+            opacity: 0.7;
+        }
+        .contact-info .hours span {
+            color: var(--text);
+            font-weight: 500;
+            opacity: 1;
+        }
+
+        .contact-info .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        .contact-info .badges .badge {
+            background: var(--bg);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            padding: 4px 14px;
+            font-size: 0.65rem;
+            color: var(--text);
+            opacity: 0.6;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .contact-map {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            height: 300px;
+            background: var(--bg);
+        }
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ── Floating WhatsApp (Demo) ── */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            background: #25D366;
+            color: #fff;
+            border-radius: 50%;
+            box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+            transition: 0.3s;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 32px rgba(37, 211, 102, 0.6);
+        }
+        .whatsapp-float svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        /* ── Footer ── */
+        .footer {
+            background: var(--bg);
+            border-top: 1px solid rgba(0, 0, 0, 0.04);
+            padding: 40px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer .brand h4 {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .footer .brand h4 span {
+            color: var(--gold);
+        }
+        .footer .brand p {
+            font-size: 0.75rem;
+            color: var(--text);
+            opacity: 0.5;
+            line-height: 1.8;
+            margin-top: 6px;
+            max-width: 280px;
+        }
+
+        .footer .col h5 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        .footer .col ul {
+            list-style: none;
+        }
+        .footer .col ul li {
+            margin-bottom: 5px;
+        }
+        .footer .col ul li a {
+            color: var(--text);
+            font-size: 0.8rem;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+        .footer .col ul li a:hover {
+            opacity: 1;
+        }
+
+        .footer .bottom {
+            border-top: 1px solid rgba(0, 0, 0, 0.04);
+            padding-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 0.65rem;
+            color: var(--text);
+            opacity: 0.4;
+        }
+        .footer .bottom .legal a {
+            margin-left: 16px;
+            color: var(--text);
+        }
+        .footer .bottom .legal a:hover {
+            opacity: 1;
+        }
+        .footer .bottom .design-credit {
+            color: var(--gold);
+            opacity: 0.8;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .footer .bottom .design-credit a {
+            color: var(--gold);
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
+        }
+        .footer .bottom .design-credit a:hover {
+            border-bottom-color: var(--gold);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3.6rem;
+            }
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+            .stylists-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .testimonials-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .ba-slider-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .ba-slider-grid .ba-slider:last-child {
+                display: none;
+            }
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .salon-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .insta-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 820px) {
+            .hero .container {
+                text-align: center;
+                padding: 120px 24px 60px;
+            }
+            .hero-content {
+                max-width: 100%;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .hero-services {
+                justify-content: center;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 2.4rem;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(247, 243, 239, 0.98);
+                backdrop-filter: blur(12px);
+                padding: 20px 28px;
+                gap: 16px;
+                border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            }
+            .nav-links.open {
+                display: flex;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-wrap {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            .ba-slider-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            .ba-slider-grid .ba-slider:last-child {
+                display: block;
+            }
+            .sticky-book {
+                display: none;
+            }
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+            .salon-grid {
+                grid-template-columns: 1fr;
+            }
+            .insta-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .brands-grid {
+                gap: 20px;
+            }
+            .owner-cta h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .container {
+                padding: 0 16px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 0.95rem;
+            }
+            .section {
+                padding: 60px 0;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .stylists-grid {
+                grid-template-columns: 1fr;
+            }
+            .stylist-card .avatar {
+                width: 100px;
+                height: 100px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer .brand p {
+                max-width: 100%;
+            }
+            .footer .bottom {
+                flex-direction: column;
+                gap: 6px;
+                text-align: center;
+            }
+            .footer .bottom .legal a {
+                margin: 0 8px;
+            }
+            .whatsapp-float {
+                width: 48px;
+                height: 48px;
+                bottom: 16px;
+                right: 16px;
+            }
+            .whatsapp-float svg {
+                width: 24px;
+                height: 24px;
+            }
+            .hero-services span {
+                font-size: 0.7rem;
+                padding: 0 10px 0 0;
+            }
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+            .salon-grid {
+                grid-template-columns: 1fr;
+            }
+            .insta-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .owner-cta h2 {
+                font-size: 1.8rem;
+            }
+            .owner-cta p {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══ STICKY BOOKING BUTTON ═══ -->
+    <a href="#book" class="sticky-book">✦ Book Consultation</a>
+
+    <!-- ═══ HEADER ═══ -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <div class="logo">Blonde<span>&amp;Co.</span></div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#ba">Before &amp; After</a></li>
+                <li><a href="#stylists">Stylists</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#book" class="nav-cta">Book Now</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero" id="home">
+        <div class="hero-image-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">✦ Luxury Hair Atelier · Demo</div>
+                <h1>Luxury Hair <span class="gold">Crafted</span><br />For Modern Women</h1>
+                <p>Balayage, extensions, and precision color correction by master stylists in an atmosphere of understated elegance.</p>
+                <div class="hero-services">
+                    <span>Balayage</span>
+                    <span>Extensions</span>
+                    <span>Blonde Specialists</span>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#book" class="btn-primary">Book Your Consultation</a>
+                    <a href="#services" class="btn-outline">Explore Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ SERVICES ═══ -->
+    <section class="section alt" id="services">
+        <div class="container">
+            <div class="section-label">Expertise</div>
+            <h2 class="section-title">Our <span class="gold">Services</span></h2>
+            <div class="gold-divider"></div>
+            <p class="section-desc">Specializing in the art of blonde, we offer a curated menu of high-end color and texture services.</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <span class="icon">✦</span>
+                    <h4>Balayage</h4>
+                    <div class="gold-divider"></div>
+                    <p>Hand-painted, sun-kissed dimension for a natural, lived-in look.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon">◈</span>
+                    <h4>Extensions</h4>
+                    <div class="gold-divider"></div>
+                    <p>Luxury tape-in, micro-link, and sew-in extensions for instant length and volume.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon">✧</span>
+                    <h4>Color Correction</h4>
+                    <div class="gold-divider"></div>
+                    <p>Expert corrective color to fix unwanted tones and restore hair health.</p>
+                </div>
+                <div class="service-card">
+                    <span class="icon">♢</span>
+                    <h4>Highlights</h4>
+                    <div class="gold-divider"></div>
+                    <p>Precision foiling for bright, dimensional blonde that catches the light.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ WHY CHOOSE US ═══ -->
+    <section class="section">
+        <div class="container">
+            <div class="section-label">Why Choose Us</div>
+            <h2 class="section-title">The <span class="gold">Luxury Experience</span></h2>
+            <div class="gold-divider"></div>
+            <p class="section-desc">Every detail is designed to make your visit unforgettable.</p>
+
+            <div class="why-grid">
+                <div class="why-card">
+                    <span class="icon">✦</span>
+                    <h4>Private Appointments</h4>
+                    <p>One-on-one attention in a serene, intimate setting.</p>
+                </div>
+                <div class="why-card">
+                    <span class="icon">◈</span>
+                    <h4>Premium Products</h4>
+                    <p>Only the best L'Oréal, Olaplex, and K18 formulations.</p>
+                </div>
+                <div class="why-card">
+                    <span class="icon">✧</span>
+                    <h4>Master Colourists</h4>
+                    <p>Over 500 transformations — your hair is in expert hands.</p>
+                </div>
+                <div class="why-card">
+                    <span class="icon">♢</span>
+                    <h4>Complimentary Consultation</h4>
+                    <p>Let's design your perfect look together, no obligation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ GOOGLE RATING (Placeholder) ═══ -->
+    <section class="google-rating">
+        <div class="container">
+            <div class="stars">★★★★★</div>
+            <div class="demo-badge">⚡ Demo Feature</div>
+            <p class="note">Google Reviews Integration Available — your real rating will appear here.</p>
+        </div>
+    </section>
+
+    <!-- ═══ BRANDS WE LOVE ═══ -->
+    <section class="section alt">
+        <div class="container">
+            <div class="section-label">Brands We Love</div>
+            <h2 class="section-title">Trusted <span class="gold">Professionals</span></h2>
+            <div class="gold-divider"></div>
+            <p class="section-desc">We use only the most respected names in haircare.</p>
+
+            <div class="brands-grid">
+                <div class="brand-item">
+                    <div class="logo-placeholder">L'Oréal</div>
+                </div>
+                <div class="brand-item">
+                    <div class="logo-placeholder">Olaplex</div>
+                </div>
+                <div class="brand-item">
+                    <div class="logo-placeholder">K18</div>
+                </div>
+                <div class="brand-item">
+                    <div class="logo-placeholder">Redken</div>
+                </div>
+                <div class="brand-item">
+                    <div class="logo-placeholder">Kevin Murphy</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ BEFORE & AFTER SLIDER ═══ -->
+    <section class="section ba-slider-section" id="ba">
+        <div class="container">
+            <div class="section-label">Transformations</div>
+            <h2 class="section-title">Before &amp; <span class="gold">After</span></h2>
+            <div class="gold-divider"></div>
+            <p class="section-desc">Drag the handle to see the transformation. Real results from our master colorists.</p>
+
+            <div class="ba-slider-grid">
+                <!-- Slider 1 -->
+                <div class="ba-slider" data-slider>
+                    <img src="before-and-after-haircut-by-1-.webp" alt="Before" class="before-img" />
+                    <img src="before-and-after-haircut-by-2-.webp" alt="After" class="after-img" />
+                    <div class="slider-handle"></div>
+                    <div class="ba-label">Before</div>
+                    <div class="ba-label after">After</div>
+                </div>
+                <!-- Slider 2 -->
+                <div class="ba-slider" data-slider>
+                    <img src="ww.webp" alt="Before" class="before-img" />
+                    <img src="ww2.webp" alt="After" class="after-img" />
+                    <div class="slider-handle"></div>
+                    <div class="ba-label">Before</div>
+                    <div class="ba-label after">After</div>
+                </div>
+                <!-- Slider 3 -->
+                <div class="ba-slider" data-slider>
+                    <img src="wewe1.webp" alt="Before" class="before-img" />
+                    <img src="wewe2.webp" alt="After" class="after-img" />
+                    <div class="slider-handle"></div>
+                    <div class="ba-label">Before</div>
+                    <div class="ba-label after">After</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ MEET THE SALON ═══ -->
+    <section class="section">
+        <div class="container">
+            <div class="section-label">Our Space</div>
+            <h2 class="section-title">Meet the <span class="gold">Salon</span></h2>
+            <div class="gold-divider"></div>
+            <p class="section-desc">Step into a world of elegance and comfort.</p>
+
+            <div class="salon-grid">
+                <div class="salon-item">
+                    <img src="rece-area.webp" alt="Reception" loading="lazy" />
+                    <div class="salon-label">✦ Reception</div>
+                </div>
+                <div class="salon-item">
+                    <img src="style-area.webp" alt="Styling area" loading="lazy" />
+                    <div class="salon-label">✦ Styling Area</div>
+                </div>
+                <div class="salon-item">
+                    <img src="wash-area.webp" alt="Wash station" loading="lazy" />
+                    <div class="salon-label">✦ Wash Station</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ MEET THE STYLISTS (Placeholder) ═══ -->
+   <!-- ═══ MEET THE STYLISTS ═══ -->
+<section class="section alt" id="stylists">
+    <div class="container">
+        <div class="section-label">Team</div>
+        <h2 class="section-title">Meet the <span class="gold">Stylists</span></h2>
+        <div class="gold-divider"></div>
+        <p class="section-desc">Passionate artists dedicated to the craft of hair. Each stylist brings a unique expertise.</p>
+
+        <div class="stylists-grid">
+            <!-- Stylist 1 -->
+            <div class="stylist-card">
+                <div class="avatar">
+                    <img src="balayage.webp" alt="Stylist" loading="lazy" />
+                </div>
+                <div class="name">Your Name Here</div>
+                <div class="role">Balayage Specialist</div>
+            </div>
+            <!-- Stylist 2 -->
+            <div class="stylist-card">
+                <div class="avatar">
+                    <img src="exten-spec.webp" alt="Stylist" loading="lazy" />
+                </div>
+                <div class="name">Your Name Here</div>
+                <div class="role">Extension Expert</div>
+            </div>
+            <!-- Stylist 3 -->
+            <div class="stylist-card">
+                <div class="avatar">
+                    <img src="color-spec.webp" alt="Stylist" loading="lazy" />
+                </div>
+                <div class="name">Your Name Here</div>
+                <div class="role">Color Correction Artist</div>
+            </div>
+            <!-- Stylist 4 -->
+            <div class="stylist-card">
+                <div class="avatar">
+                    <img src="blonde-spec.webp" alt="Stylist" loading="lazy" />
+                </div>
+                <div class="name">Your Name Here</div>
+                <div class="role">Blonde Specialist</div>
+            </div>
+        </div>
+        <p style="text-align:center;color:var(--text);opacity:0.3;font-size:0.7rem;margin-top:16px;">
+            📸 Replace with your own staff photos — real team builds trust.
+        </p>
+    </div>
+</section>
+
+    <!-- ═══ TESTIMONIALS ═══ -->
+    <section class="section" id="testimonials">
+        <div class="container">
+            <div class="section-label">Testimonials</div>
+            <h2 class="section-title">Client <span class="gold">Stories</span></h2>
+            <div class="gold-divider"></div>
+            <p class="section-desc">What our clients say about the Blonde &amp; Co. experience.</p>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <div class="review">“Absolutely love my balayage! The team really listened to what I wanted and delivered beyond my expectations.”</div>
+                    <div class="client">— Sarah K.</div>
+                    <div class="google-badge">★ Google Review</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <div class="review">“I've been coming here for years and I wouldn't trust anyone else with my extensions. They're seamless and last forever.”</div>
+                    <div class="client">— Jessica M.</div>
+                    <div class="google-badge">★ Google Review</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <div class="review">“The color correction was a miracle! My hair is healthier and more vibrant than ever. Thank you!”</div>
+                    <div class="client">— Amanda L.</div>
+                    <div class="google-badge">★ Google Review</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ PRICING ═══ -->
+    <section class="section alt" id="pricing">
+        <div class="container">
+            <div class="section-label">Investment</div>
+            <h2 class="section-title">Our <span class="gold">Pricing</span></h2>
+            <div class="gold-divider"></div>
+            <p class="section-desc">Every client is unique. Prices are starting from — final quotes are provided during consultation.</p>
+
+            <div class="pricing-grid">
+                <div class="pricing-item"><span class="service">Balayage (Partial)</span><span class="price">From KSh 9,500</span></div>
+                <div class="pricing-item"><span class="service">Balayage (Full)</span><span class="price">From KSh 14,000</span></div>
+                <div class="pricing-item"><span class="service">Hair Extensions</span><span class="price">Consultation Required</span></div>
+                <div class="pricing-item"><span class="service">Color Correction</span><span class="price">Custom Quote</span></div>
+                <div class="pricing-item"><span class="service">Full Highlights</span><span class="price">From KSh 11,000</span></div>
+                <div class="pricing-item"><span class="service">Partial Highlights</span><span class="price">From KSh 8,000</span></div>
+                <div class="pricing-item"><span class="service">Toner/Gloss</span><span class="price">From KSh 4,000</span></div>
+                <div class="pricing-item"><span class="service">Consultation</span><span class="price">Complimentary</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FAQ ═══ -->
+    <section class="section" id="faq">
+        <div class="container">
+            <div class="section-label">Questions</div>
+            <h2 class="section-title">Frequently <span class="gold">Asked</span></h2>
+            <div class="gold-divider"></div>
+            <p class="section-desc">Everything you need to know before your visit.</p>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">How long does balayage last? <span class="arrow">▼</span></div>
+                    <div class="faq-a open">Balayage typically lasts 3-4 months with proper care. We recommend using professional color-safe products to maintain the vibrancy.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">Can I wash my hair before coming? <span class="arrow">▼</span></div>
+                    <div class="faq-a">We recommend arriving with clean, dry hair for color services. For extensions, hair should be freshly washed with no conditioner.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">How long does an appointment take? <span class="arrow">▼</span></div>
+                    <div class="faq-a">Balayage appointments take 2-3 hours. Extensions 2-4 hours depending on the method. We'll give you a precise time estimate during booking.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">Do you require deposits? <span class="arrow">▼</span></div>
+                    <div class="faq-a">Yes, we require a 50% deposit for all services over KSh 5,000. This is fully refundable if you cancel within 24 hours.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">Can I bring inspiration photos? <span class="arrow">▼</span></div>
+                    <div class="faq-a">Absolutely! We encourage you to bring photos of what you're looking for. We'll discuss what's achievable for your hair type and condition.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ INSTAGRAM-STYLE PORTFOLIO GALLERY ═══ -->
+    <section class="section alt" id="portfolio">
+        <div class="container">
+            <div class="section-label">Our Work</div>
+            <h2 class="section-title">Portfolio <span class="gold">Gallery</span></h2>
+            <div class="gold-divider"></div>
+            <p class="section-desc">
+                Follow our journey on Instagram 
+                <a href="#" style="color: var(--gold); font-weight: 500; border-bottom: 1px solid transparent; transition: border-color 0.3s;" 
+                   onmouseover="this.style.borderBottomColor='var(--gold)'" 
+                   onmouseout="this.style.borderBottomColor='transparent'">
+                    @blondeandco.studio
+                </a>
+            </p>
+
+            <div class="insta-grid">
+                <!-- Item 1 -->
+                <div class="insta-item">
+                    <img src="Smile 😊.webp" alt="Smile" loading="lazy" />
+                    <div class="insta-overlay">
+                        <span class="icon">✦</span>
+                    </div>
+                </div>
+                <!-- Item 2 -->
+                <div class="insta-item">
+                    <img src="Elegance in every detail ✨ When beauty becomes….webp" alt="Elegance" loading="lazy" />
+                    <div class="insta-overlay">
+                        <span class="icon">✦</span>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="insta-item">
+                    <img src="Beauty in focus_ Confidence in every….webp" alt="Design 1" loading="lazy" />
+                    <div class="insta-overlay">
+                        <span class="icon">✦</span>
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="insta-item">
+                    <img src="Home _ Salon Rose Houston.webp" alt="Design 2" loading="lazy" />
+                    <div class="insta-overlay">
+                        <span class="icon">✦</span>
+                    </div>
+                </div>
+                <!-- Item 5 -->
+                <div class="insta-item">
+                    <img src="How to Protect Full Lace Wigs from Winter Wind and….webp" alt="Design 3" loading="lazy" />
+                    <div class="insta-overlay">
+                        <span class="icon">✦</span>
+                    </div>
+                </div>
+                <!-- Item 6 -->
+                <div class="insta-item">
+                    <img src="Inspiração Cachos Perfeitos_ Finalização com Kit Definição Natural.webp" alt="Design 4" loading="lazy" />
+                    <div class="insta-overlay">
+                        <span class="icon">✦</span>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align:center;color:var(--text);opacity:0.3;font-size:0.7rem;margin-top:16px;">
+                📸 Replace with your own high-resolution portfolio images.
+            </p>
+        </div>
+    </section>
+
+    <!-- ═══ CTA FOR SALON OWNERS ═══ -->
+    <section class="owner-cta" id="own">
+        <div class="container">
+            <h2>Own a <span class="gold">Salon</span>?</h2>
+            <p>
+                This website can be customized with your branding, pricing, booking system, and social media.<br />
+                <span style="opacity:0.5;">Perfect for hair salons, nail studios, spas, and more.</span>
+            </p>
+            <a href="https://wa.me/254700123456?text=I%20saw%20your%20salon%20website%20demo%20and%20I'd%20like%20to%20inquire%20about%20getting%20one%20for%20my%20business." target="_blank" class="btn-gold">Request Your Website</a>
+        </div>
+    </section>
+
+    <!-- ═══ BOOKING CTA (Demo) ═══ -->
+    <section class="cta-section" id="book">
+        <div class="container">
+            <h2>Ready for Your <span style="color: var(--gold);">Transformation</span>?</h2>
+            <p>Book your consultation today and discover the art of luxury hair.</p>
+            <a href="https://wa.me/254700123456?text=Hi%20Blonde%26Co%2C%20I'd%20like%20to%20book%20a%20consultation." target="_blank" class="btn-primary" style="background:var(--gold);">Book Online Now</a>
+            <p style="margin-top:12px;font-size:0.7rem;color:var(--text);opacity:0.3;">⚡ WhatsApp Booking Demo — connect your own number here</p>
+        </div>
+    </section>
+
+    <!-- ═══ CONTACT & MAP ═══ -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-label">Visit Us</div>
+            <h2 class="section-title">Contact &amp; <span class="gold">Location</span></h2>
+            <div class="gold-divider"></div>
+            <p class="section-desc">Located in Westlands, Nairobi. We look forward to welcoming you to the atelier.</p>
+
+            <div class="contact-wrap">
+                <div class="contact-info">
+                    <div class="address">
+                        <strong>Blonde &amp; Co. Hair Atelier</strong><br />
+                        Westlands, Nairobi<br />
+                        <span style="opacity:0.5;">By appointment only</span>
+                    </div>
+                    <div class="hours">
+                        <span>Mon – Fri</span> · 10:00 – 20:00<br />
+                        <span>Sat</span> · 10:00 – 18:00<br />
+                        <span>Sun</span> · Closed
+                    </div>
+                    <div class="badges">
+                        <span class="badge">📍 Westlands</span>
+                        <span class="badge">🚗 Parking Available</span>
+                        <span class="badge">🕙 Open Today</span>
+                        <span class="badge">💳 M-Pesa Accepted</span>
+                    </div>
+                    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+                        <a href="https://wa.me/254700123456?text=Hi%20Blonde%26Co%2C%20I'd%20like%20to%20book." target="_blank" class="btn-primary" style="padding:10px 24px; font-size:0.7rem; background:var(--gold);">Book on WhatsApp</a>
+                        <a href="tel:+254700123456" class="btn-outline" style="padding:10px 24px; font-size:0.7rem;">📞 Call Now</a>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <iframe src="https://maps.google.com/maps?q=Westlands,Nairobi,Kenya&z=15&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FLOATING WHATSAPP (Demo) ═══ -->
+    <a href="https://wa.me/254700123456?text=Hi%20Blonde%26Co%2C%20I'd%20like%20to%20book." target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="brand">
+                    <h4>Blonde<span style="color:var(--gold);">&amp;Co.</span></h4>
+                    <p>Luxury hair atelier in Westlands, Nairobi. Specializing in balayage, extensions, and high-end color.</p>
+                </div>
+                <div class="col">
+                    <h5>Quick Links</h5>
+                    <ul>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#stylists">Stylists</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="#book">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="col">
+                    <h5>Connect</h5>
+                    <ul>
+                        <li><a href="#">📸 Instagram</a></li>
+                        <li><a href="#">🎵 TikTok</a></li>
+                        <li><a href="#"> Facebook</a></li>
+                        <li><a href="#">💬 WhatsApp</a></li>
+                    </ul>
+                </div>
+                <div class="col">
+                    <h5>Hours</h5>
+                    <ul>
+                        <li style="color:var(--text); opacity:0.5; font-size:0.75rem;">Mon – Fri: 10:00 – 20:00</li>
+                        <li style="color:var(--text); opacity:0.5; font-size:0.75rem;">Sat: 10:00 – 18:00</li>
+                        <li style="color:var(--text); opacity:0.5; font-size:0.75rem;">Sun: Closed</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="bottom">
+                <span>&copy; 2026 Blonde &amp; Co. — Luxury Hair Atelier, Nairobi</span>
+                <span class="design-credit">
+                    <span style="opacity:0.5;">Website by </span>
+                    <a href="#">Kwachi Web Studio</a>
+                </span>
+                <span class="legal">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ═══ JavaScript ═══ -->
+    <script>
+        // ── Hamburger ──
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('open')));
+
+        // ── Header scroll effect ──
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ── Smooth anchor scroll ──
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetEl = document.querySelector(targetId);
+                if (targetEl) {
+                    e.preventDefault();
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ── Scroll Reveal ──
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section, .hero .container, .cta-section, .google-rating, .owner-cta').forEach(el => {
+            el.classList.add('reveal');
+            observer.observe(el);
+        });
+
+        setTimeout(() => {
+            document.querySelector('.hero .container')?.classList.add('visible');
+        }, 200);
+
+        // ── FAQ Toggle ──
+        function toggleFaq(el) {
+            const answer = el.nextElementSibling;
+            const isOpen = answer.classList.contains('open');
+            document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+            document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('active'));
+            if (!isOpen) {
+                answer.classList.add('open');
+                el.classList.add('active');
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const firstQ = document.querySelector('.faq-q');
+            if (firstQ) { firstQ.classList.add('active'); }
+            const firstA = document.querySelector('.faq-a');
+            if (firstA) { firstA.classList.add('open'); }
+        });
+
+        // ── Before & After Slider ──
+        document.querySelectorAll('.ba-slider').forEach(slider => {
+            const container = slider;
+            const afterImg = container.querySelector('.after-img');
+            const handle = container.querySelector('.slider-handle');
+
+            let isDragging = false;
+
+            const updateSlider = (x) => {
+                const rect = container.getBoundingClientRect();
+                let pos = (x - rect.left) / rect.width;
+                pos = Math.max(0, Math.min(1, pos));
+                afterImg.style.clipPath = `inset(0 ${(1 - pos) * 100}% 0 0)`;
+                handle.style.left = `${pos * 100}%`;
+            };
+
+            const handleMove = (e) => {
+                if (!isDragging) return;
+                const x = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+                updateSlider(x);
+            };
+
+            container.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                updateSlider(e.clientX);
+                e.preventDefault();
+            });
+
+            container.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                updateSlider(e.touches[0].clientX);
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', handleMove);
+            document.addEventListener('touchmove', handleMove);
+
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+            document.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+
+            setTimeout(() => {
+                const rect = container.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                updateSlider(centerX);
+            }, 100);
+        });
+    </script>
+</body>
+</html>
